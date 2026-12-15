@@ -8,7 +8,8 @@ const isLoading = ref(false)
 const handleFetchWeather = async () => {
   isLoading.value = true
 
-  const API_KEY = '21620f0691d2c7edac72442c7c07e3e6'
+  // .env 파일의 VITE_WEATHER_API_KEY 값을 사용 (키를 코드에 직접 넣지 않음)
+  const API_KEY = import.meta.env.VITE_WEATHER_API_KEY
   const URL = `https://api.openweathermap.org/data/2.5/weather?lat=35.158582&lon=126.804975&appid=${API_KEY}&units=metric&lang=kr`
 
   try {
